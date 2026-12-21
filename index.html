@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SonarSense turns 60 sonar measurements into a clear Rock or Mine result." />
+  <title>SonarSense | Rock or Mine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>SonarSense</span></div>
+      <p class="sidebar-caption">A simple sonar signal checker</p>
+      <div class="sidebar-rule"></div>
+      <div class="side-block"><div class="side-label">What you do</div><p>Give the app the 60 measurements from one sonar scan. It compares the signal with patterns learned from labeled examples.</p></div>
+      <div class="side-block"><div class="side-label">What you get</div><p>A Rock or Mine prediction, an estimated mine probability, and a confidence indicator.</p></div>
+      <div class="side-metrics"><div><span>Validation accuracy</span><strong>87.0%</strong></div><div><span>ROC-AUC</span><strong>95.7%</strong></div></div>
+      <div class="sidebar-footer">This is a research prototype. Use new labeled sonar data before making operational decisions.</div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero">
+        <div class="eyebrow">SONAR ANALYSIS</div>
+        <h1>Understand your sonar scan.</h1>
+        <p>Follow the three steps below. You do not need to understand the machine-learning code to use the result.</p>
+      </section>
+
+      <div class="ready-pill"><span class="ready-dot"></span>Analysis service ready</div>
+
+      <section class="how-it-works" aria-label="How to use SonarSense">
+        <div class="step"><span>1</span><div><strong>Enter a scan</strong><small>Use 60 values between 0 and 1.</small></div></div>
+        <div class="step"><span>2</span><div><strong>Run analysis</strong><small>The model checks the signal pattern.</small></div></div>
+        <div class="step"><span>3</span><div><strong>Read the result</strong><small>Review the label and probability.</small></div></div>
+      </section>
+
+      <section class="robustness-card">
+        <div class="robustness-heading"><div><h2>How the model handles imperfect data</h2><p>These are controlled checks with noisy or incomplete versions of the training rows.</p></div><span class="context-pill">Robustness checks</span></div>
+        <div id="robustness-summary" class="robustness-summary"><span class="loading-copy">Loading checks…</span></div>
+        <p class="robustness-note">These checks explain input sensitivity. They are not independent external accuracy.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Analysis mode"><button class="tab active" data-tab="single">One scan</button><button class="tab" data-tab="batch">Several scans</button></nav>
+
+      <section id="single-panel" class="panel active-panel">
+        <div class="card-heading"><div><h2>Enter one sonar scan</h2><p>Type the 60 measurements in order. If you are only exploring the app, load the example scan first.</p></div><button class="text-button" type="button" id="sample-button">Use example scan</button></div>
+        <div class="input-guide"><div class="guide-icon">i</div><div><strong>Where do these numbers come from?</strong><span>They are the energy readings produced by your sonar system. Keep the same order used by your data file.</span></div></div>
+        <form id="scan-form">
+          <div class="entry-status"><strong id="entry-count">0 of 60 measurements entered</strong><span>Allowed range: 0 to 1</span></div>
+          <div class="feature-groups" id="feature-groups"></div>
+          <div class="form-actions"><button class="primary-button" type="submit">Analyze this scan <span>→</span></button><button class="secondary-button" type="button" id="clear-button">Start over</button></div>
+        </form>
+        <div id="single-error" class="error-message" role="alert"></div>
+        <div id="single-result" class="result-area hidden"></div>
+      </section>
+
+      <section id="batch-panel" class="panel">
+        <div class="card-heading"><div><h2>Analyze several scans</h2><p>Upload one CSV with one scan per row and 60 numeric feature columns.</p></div></div>
+        <div class="upload-zone" id="upload-zone"><input id="csv-file" type="file" accept=".csv,text/csv" /><div class="upload-icon">↑</div><h3>Drop your CSV here</h3><p>or <label for="csv-file" class="browse-link">choose a file</label></p><small>Use the included sample CSV if you want to test the workflow.</small></div>
+        <a class="sample-link" href="/public/sample_scan.csv" download="sample_scan.csv">Download the sample CSV</a>
+        <div id="batch-error" class="error-message" role="alert"></div>
+        <div id="batch-result" class="batch-area hidden"></div>
+      </section>
+
+      <details class="help-card"><summary>How should I read the result?</summary><div><p><strong>Rock</strong> means the signal is closer to the rock patterns in the training data. <strong>Mine</strong> means it is closer to the mine patterns.</p><p><strong>Mine probability</strong> is the model's estimated likelihood for the mine class. <strong>Confidence</strong> shows how far the model's choice is from a 50/50 split.</p></div></details>
+      <section class="trust-note"><div class="info-icon">i</div><div><strong>Use the result as decision support.</strong><span>The model was trained on a small benchmark dataset. A new labeled field dataset is needed before operational use.</span></div></section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
